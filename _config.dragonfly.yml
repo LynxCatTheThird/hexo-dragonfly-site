@@ -1,6 +1,6 @@
-# Dragonfly 主题配置
+# Dragonfly 站点主题配置
 # 许可证：Apache-2.0；来源与署名见主题目录 NOTICE。
-# 仅保留本站实际配置与常用开关，完整默认值见 themes/dragonfly/_config.yml。
+# 字段说明与完整默认值见 themes/dragonfly/_config.yml。
 
 # 1. 站点与导航
 # ────────────────────────────────
@@ -88,7 +88,7 @@ appearance:
   hr_icon:
     enable: true
     icon: null
-    icon_top: null
+    offset_top: null
 
 layout:
   max_width: 1400px
@@ -170,7 +170,7 @@ aside:
     limit: 40
     color: false
     custom_colors: null
-    orderby: random
+    order_by: random
     order: 1
     sort_order: null
   card_archives:
@@ -183,7 +183,7 @@ aside:
   card_post_series:
     enable: true
     series_title: false
-    orderBy: date
+    order_by: date
     order: -1
   card_webinfo:
     enable: true
@@ -209,7 +209,7 @@ rightside:
   config_animation: true
   item_order:
     enable: true
-    hide: readmode,darkmode,hideAside
+    hide: readmode,darkmode,hide_aside
     show: toc,comment
 
 # 4. 文章阅读与互动
@@ -296,7 +296,7 @@ notice:
 
 series:
   enable: false
-  orderBy: title
+  order_by: title
   order: 1
   number: true
 
@@ -306,24 +306,24 @@ series:
 markdown:
   renderer: theme
   html: true
-  xhtmlOut: true
+  xhtml_out: true
   breaks: false
   linkify: true
   typographer: true
   quotes: '“”‘’'
-  langPrefix: language-
-  maxNesting: 100
+  lang_prefix: language-
+  max_nesting: 100
   anchor:
     enable: true
     level: 1
-    uniqueSlugStartIndex: 2
-    tabIndex: false
+    unique_slug_start_index: 2
+    tab_index: false
     permalink: false
   tex:
     enable: true
     delimiters: all
-    mathFence: false
-    allowInlineWithSpace: false
+    math_fence: false
+    allow_inline_with_space: false
   plugins:
     abbr: true
     dl: true
@@ -340,13 +340,21 @@ markdown:
 
 code_blocks:
   theme: light
-  macStyle: true
+  mac_style: true
   height_limit: 200
   word_wrap: false
   copy: true
   language: true
   shrink: false
   fullpage: true
+  shiki:
+    themes:
+      light: material-theme-lighter
+      dark: material-theme-darker
+    line_number: true
+    line_threshold: 0
+    tab_replace: ''
+    exclude_languages: []
 
 math:
   use: katex
@@ -355,15 +363,15 @@ math:
   mathjax:
     render: server
     mhchem: false
-    enableMenu: true
+    enable_menu: true
+    lazy_margin: 200px
     tags: none
     loader: {}
     output: {}
     tex: {}
     chtml:
       scale: 1.1
-    options:
-      lazyMargin: 200px
+    options: {}
   katex:
     mhchem: true
     options: {}
@@ -407,13 +415,13 @@ charts:
   chartjs:
     enable: true
     options: {}
-    fontColor:
+    font_color:
       light: rgba(0, 0, 0, 0.8)
       dark: rgba(255, 255, 255, 0.8)
-    borderColor:
+    border_color:
       light: rgba(0, 0, 0, 0.1)
       dark: rgba(255, 255, 255, 0.2)
-    scale_ticks_backdropColor:
+    scale_ticks_backdrop_color:
       light: transparent
       dark: transparent
 
@@ -423,7 +431,7 @@ media:
     enable: true
     field: post
   lightbox:
-    use: fancybox
+    use: photoswipe
     options: {}
   error_img:
     flink: /img/friend_404.gif
@@ -444,7 +452,7 @@ search:
     fuzzy_distance: 1
     pagination:
       enable: false
-      hitsPerPage: 8
+      hits_per_page: 8
     cdn: null
   fuse:
     path: search.json
@@ -457,7 +465,7 @@ search:
     use_extended_search: true
     pagination:
       enable: false
-      hitsPerPage: 8
+      hits_per_page: 8
     cdn: null
   pagefind:
     bundle_path: pagefind
@@ -466,7 +474,7 @@ search:
     preload: false
     pagination:
       enable: false
-      hitsPerPage: 8
+      hits_per_page: 8
 
 comments:
   use:
@@ -482,12 +490,12 @@ comments:
     vote: false
     option: null
   twikoo:
-    envId: null
+    env_id: null
     region: null
     visitor: false
     option: null
   waline:
-    serverURL: null
+    server_url: null
     bg: null
     pageview: false
     option: null
@@ -525,15 +533,6 @@ seo:
     field: site
     exclude:
 
-pwa:
-  enable: false
-  manifest: null
-  theme_color: null
-  apple_touch_icon: null
-  favicon_32_32: null
-  favicon_16_16: null
-  mask_icon: null
-
 navigation:
   enable: true
   cache: true
@@ -549,51 +548,7 @@ cdn:
   custom_format: null
   internal_custom_format: null
   option:
-    # 主题内部脚本与样式
-    # main:
-    # utils:
-    # navigation:
-    # minisearch:
-    # fuse:
-    # pagefind:
-    # echarts_runtime:
-    # mermaid_runtime:
-    # chartjs_runtime:
-    # subtitle_runtime:
-    # shuoshuo_runtime:
-    # newest_comments:
-    # main_css:
-
-    # 导航依赖
-    # swup:
-    # swup_head:
-    # swup_preload:
-    # swup_a11y:
-    # swup_scripts:
-
-    # 评论
-    # artalk_js:
-    # artalk_css:
-    # twikoo:
-    # waline_js:
-    # waline_css:
-
-    # 公式与图表
-    # katex:
-    # mathjax:
-    # echarts:
-    # chartjs:
-    # mermaid:
-
-    # 图片、字体与代码高亮
-    # fancybox:
-    # fancybox_css:
-    # medium_zoom:
-    # egjs_infinitegrid:
-    # fontawesome:
-    # prismjs_js:
-    # prismjs_autoloader:
-    # prismjs_lineNumber_js:
+    # 单项 URL 覆盖，完整键名列表见 themes/dragonfly/_config.yml。
 
 inject:
   head:
