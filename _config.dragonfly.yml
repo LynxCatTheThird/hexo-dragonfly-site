@@ -300,6 +300,16 @@ series:
   order: 1
   number: true
 
+encrypt:
+  enable: true
+  abstract: 文章被加密了，请输入密码查看。
+  message: 您好，这里需要密码。
+  wrong_pass_message: 抱歉，这个密码看着不太对，请再试试。
+  cache_ttl: 0
+  lock_button: true
+  stable_salt: false
+  kdf_iterations: 600000
+
 # 5. 内容渲染、图表与媒体
 # ────────────────────────────────
 
