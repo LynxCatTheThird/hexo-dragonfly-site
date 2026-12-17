@@ -148,7 +148,7 @@ feed:
   path:
     - atom.xml
     - rss2.xml
-  limit: 0
+  limit: 20
   content: true
   order_by: -date
   icon: favicon.ico

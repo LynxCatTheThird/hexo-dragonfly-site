@@ -49,6 +49,7 @@ darkmode:
   auto_change: 1
   start: null
   end: null
+  transition: ripple
 
 theme_color:
   enable: false
@@ -170,8 +171,8 @@ aside:
     limit: 40
     color: false
     custom_colors: null
-    order_by: random
-    order: 1
+    order_by: length
+    order: -1
     sort_order: null
   card_archives:
     enable: true
@@ -307,9 +308,10 @@ encrypt:
   wrong_pass_message: 抱歉，这个密码看着不太对，请再试试。
   cache_ttl: 0
   lock_button: true
-  stable_salt: false
+  stable_salt: true
   kdf_iterations: 600000
   noindex: true
+  unlisted: false
 
 # 5. 内容渲染、图表与媒体
 # ────────────────────────────────
