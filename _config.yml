@@ -154,47 +154,8 @@ feed:
   icon: favicon.ico
   autodiscovery: true
 
-# 7. 构建压缩与本地预览
+# 7. 本地预览
 # ────────────────────────────────
-# 输出资源压缩 hexo-yam；previewServer 为插件原生键名，true 时在 hexo server 下跳过压缩。
-# 请勿将 exclude/include 设为 null，以免覆盖默认的 *.min.* 排除规则。
-minify:
-  enable: true
-  previewServer: true
-  html:
-    enable: true
-  css:
-    enable: true
-    exclude:
-      - '*.min.css'
-  js:
-    enable: true
-    exclude:
-      - '*.min.js'
-      - '**/pagefind/**'
-  svg:
-    enable: true
-    include:
-      - '*.svg'
-      - '!*.min.svg'
-  gzip:
-    enable: false
-  brotli:
-    enable: false
-  xml:
-    enable: false
-    include:
-      - '*.xml'
-      - '!*.min.xml'
-  json:
-    enable: true
-    include:
-      - '*.json'
-      - '!*.min.json'
-      - '!search.json'
-  zstd:
-    enable: false
-
 # 本地预览服务器 hexo-server，按需取消注释。
 # server:
 #   port: 4000
