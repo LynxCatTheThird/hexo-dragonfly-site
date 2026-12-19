@@ -242,6 +242,7 @@ toc:
 post:
   readmode: true
   pagination: false
+  pagination_scope: all
   anchor:
     auto_update: false
     click_to_scroll: true
@@ -270,6 +271,7 @@ post:
     qr_code:
   related:
     enable: false
+    algorithm: hybrid
     limit: 6
     date_type: created
 
