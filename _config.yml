@@ -53,8 +53,9 @@ i18n_dir: :lang
 
 # 直接复制到输出目录、不经渲染器处理的文件模式。
 skip_render: null
-# 相对于 source 目录的额外收录规则。
-include: null
+# 相对于 source 目录的额外收录规则（含 Cloudflare Pages 的 _headers）。
+include:
+  - _headers
 # 相对于 source 目录的排除规则。
 exclude: null
 # 构建时全局忽略的文件模式。
