@@ -93,9 +93,9 @@ theme_color:
   button_hover: "#ff7242"
   text_selection: "#00c4b6"
   link_color: "#99a9bf"
-  meta_color: "#858585"
+  meta_color: "#666666"
   hr_color: "#a4d8fa"
-  code_foreground: "#f47466"
+  code_foreground: "#c7254e"
   code_background: "rgba(27, 31, 35, .05)"
   toc_color: "#00c4b6"
   blockquote_padding_color: "#49b1f5"
@@ -212,6 +212,18 @@ home:
     order: -1
     # 是否显示各标签文章数量。
     show_count: true
+  # 分类总览页外观，单页 Front matter 可覆盖同名字段。
+  categories_page:
+    # 外观样式：card 卡片网格 / tree 折叠目录树 / classic 经典列表。
+    style: card
+    # 排序字段：name 按名称 / length 按文章数。
+    order_by: name
+    # 排序方向：1 升序 / -1 降序。
+    order: 1
+    # 是否显示各分类文章数量。
+    show_count: true
+    # card 模式下每张卡片预览最新文章条数，0 不显示文章预览。
+    show_posts: 3
 
 # 侧边栏与卡片。
 aside:
