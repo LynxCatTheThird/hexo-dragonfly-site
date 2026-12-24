@@ -16,10 +16,13 @@ avatar:
 
 # 顶部导航栏。
 nav:
+  # 导航栏左侧站点标志图片地址，留空不显示。
   logo: null
+  # 是否在导航栏显示站点标题。
   display_title: true
   # 滚动超过文章头图后在导航栏显示文章标题。
   display_post_title: true
+  # 是否始终将导航栏固定在视口顶部，关闭时随滚动方向自动收起与唤出。
   fixed: false
 
 # 顶部菜单，支持子菜单。格式：名称: 路径 || 图标 [|| hide]
@@ -43,17 +46,25 @@ social:
 
 # 自定义 404 页面。
 error_404:
+  # 是否生成 /404.html 页面。
   enable: true
+  # 404 页面副标题提示文案。
   subtitle: Page Not Found
+  # 404 页面左侧配图地址。
   background: https://s2.hdslb.com/bfs/article/a59ff0700a2c75cbec29af244d3068f91352440272.png@1e_0c.webp
 
-# 多语言站点支持，默认关闭。
+# 多语言站点支持，默认关闭；关闭时不改变单语言站点的路由与构建行为。
 i18n:
   enable: false
+  # 默认语言代码，留空时继承站点 _config.yml 的 language 首项。
   default_lang: null
+  # 是否为默认语言也添加路径前缀，例如 /zh-cn/。
   prefix_default_locale: false
+  # 文章缺少目标语言译文时的切换策略：home 跳目标语言首页 / hide 隐藏无译文项 / fallback_notice 生成原文回退页并提示。
   missing_translation: home
+  # 在顶部导航栏与移动端侧栏显示语言切换器。
   switcher: true
+  # 各语言条目配置，完整示例见 themes/dragonfly/_config.yml。
   locales: {}
 
 # 2. 外观与布局
@@ -71,7 +82,7 @@ darkmode:
   # auto_change 为 2 时的亮色时段起止小时，0~24。
   start: null
   end: null
-  # 切换过渡效果：fade 整屏柔和淡入，ripple 从按钮处圆形扩散，none 瞬间硬切。
+  # 切换过渡效果：fade 整屏淡入淡出，ripple 从按钮处圆形扩散，none 无过渡直接切换。
   transition: ripple
 
 # 主题配色覆写，按需启用。
@@ -152,11 +163,15 @@ banner:
   # 为指定分类单独设置头图，留空或无匹配时回退到 banner.category。
   category_per:
 
-# 文章封面图显示位置与随机默认封面。
+# 文章封面图显示位置与默认封面池。
 cover:
+  # 首页文章卡片显示封面。
   index_enable: true
+  # 侧栏最新文章卡片显示封面。
   aside_enable: true
+  # 归档、分类、标签时间线列表显示封面。
   archives_enable: true
+  # 文章未指定 cover 时的默认封面，支持单个地址或数组；数组模式下按文章路径确定性分配并避免相邻重复。
   default_cover:
 
 # 首页、副标题与分类标签页样式。
@@ -165,11 +180,14 @@ home:
   site_info_top: null
   # 首页头图高度，默认 100vh。
   top_img_height: null
+  # 首页全屏头图视差滚动，基于 CSS 滚动驱动动画；不支持该特性的浏览器自动回退为普通滚动。
+  parallax: true
   # 首页文章卡片布局：1 封面在左，2 封面在右，3 左右交替，4~7 网格排布。
   layout: 3
   # 首页文章摘要来源：1 仅 description，2 优先 description 否则截取正文，3 仅截取正文，false 关闭。
   excerpt:
     method: 2
+    # 自动截取正文时的最大字符数。
     length: 500
   # 首页副标题与内置打字动画。
   subtitle:
@@ -181,21 +199,29 @@ home:
     # 外部文案源：1 一言 Hitokoto，2 一言备用接口，3 今日诗词，false 仅用下方 sub。
     source: false
     sub:
+  # 分类与标签详情页样式：index 复刻首页卡片，留空使用时间线。
   category_ui: null
   tag_ui: null
-  # 标签总览页外观：pill 胶囊计数 / cloud 排版文字云 / classic 经典色块。
+  # 标签总览页外观，单页 Front matter 可覆盖同名字段。
   tags_page:
+    # 外观样式：pill 胶囊计数 / cloud 排版文字云 / classic 经典色块。
     style: pill
+    # 排序字段：length 按文章数 / name 按名称 / random 确定性洗牌。
     order_by: length
+    # 排序方向：-1 降序 / 1 升序。
     order: -1
+    # 是否显示各标签文章数量。
     show_count: true
 
 # 侧边栏与卡片。
 aside:
+  # 是否渲染侧边栏。
   enable: true
+  # 桌面端初始默认折叠侧栏，用户仍可通过右下角按钮重新展开。
   hide: false
   # 在右下角显示切换侧栏按钮。
   button: true
+  # 移动端是否显示侧边栏。
   mobile: true
   # 侧栏位置：left / right。
   position: right
@@ -259,12 +285,14 @@ aside:
     order: -1
     limit: 8
     sort_order: null
+  # 侧栏同系列文章卡片，仅在文章 Front matter 设置 series 字段时展示，与正文标签插件 series 独立控制。
   card_post_series:
     enable: true
     # true 使用系列名作卡片标题，false 使用默认标题。
     series_title: false
     # 排序字段：title / date。
     order_by: date
+    # 1 升序，-1 降序。
     order: -1
   card_webinfo:
     enable: true
@@ -330,11 +358,17 @@ post_meta:
 
 # 文章目录。
 toc:
+  # 文章页是否启用目录。
   post: true
+  # 独立页面是否启用目录。
   page: true
+  # 是否为目录标题自动编号。
   number: true
+  # 是否默认展开全部子级目录。
   expand: true
+  # 简洁目录样式，开启后隐藏目录标题旁的阅读百分比。
   style_simple: false
+  # 是否在目录标题旁显示阅读进度百分比。
   scroll_percent: true
 
 # 文章页功能。
@@ -412,12 +446,14 @@ notice:
       producer: null
       propagator: null
 
-# 文章系列标签。
+# 正文内 {% series %} 标签插件，用于在文章中插入同系列目录列表；与侧栏 aside.card_post_series 独立控制。
 series:
   enable: false
   # 排序字段：title / date。
   order_by: title
+  # 1 升序，-1 降序。
   order: 1
+  # 是否为列表项显示数字序号。
   number: true
 
 # 内置文章与局部内容加密，基于 Web Crypto AES-256-GCM 与 PBKDF2-SHA256。
@@ -449,38 +485,66 @@ encrypt:
 markdown:
   # auto 仅在站点未装其他 Markdown 渲染器时启用，theme 强制启用，external 交给站点插件。
   renderer: theme
+  # 允许 Markdown 原文内嵌原生 HTML。
   html: true
+  # 输出自闭合斜杠以兼容 XHTML。
   xhtml_out: true
+  # 将段落内的单个换行直接转为 br 换行。
   breaks: false
+  # 自动将纯文本网址识别为可点击链接。
   linkify: true
+  # 启用印刷标点替换，如破折号与智能引号。
   typographer: true
+  # typographer 开启时的中英文引号配对字符。
   quotes: "“”‘’"
+  # 代码块语言 CSS 类名前缀。
   lang_prefix: language-
+  # 解析最大嵌套深度上限。
   max_nesting: 100
+  # 标题自动锚点 ID。
   anchor:
     enable: true
+    # 起始生成锚点的标题级别，1 表示从 H1 开始。
     level: 1
+    # 同名标题去重编号的起始数字。
     unique_slug_start_index: 2
+    # 是否为标题锚点添加 tabindex 属性。
     tab_index: false
+    # 是否在标题旁渲染可见永久链接符号。
     permalink: false
+  # Markdown 内联与块级公式语法解析。
   tex:
     enable: true
     # 定界符风格：all / dollars / brackets。
     delimiters: all
+    # 是否将 math 语言围栏代码块按公式块解析。
     math_fence: false
+    # 是否允许行内公式首尾紧贴空格。
     allow_inline_with_space: false
+  # 内置 markdown-it 扩展语法插件开关。
   plugins:
+    # 缩写定义。
     abbr: true
+    # 定义列表。
     dl: true
+    # 脚注。
     footnote: true
+    # 下划线插入文本 ++text++。
     ins: true
+    # 高亮标记 ==text==。
     mark: true
+    # 下标 ~text~。
     sub: true
+    # 上标 ^text^。
     sup: true
+    # 剧透遮罩 !!text!!。
     spoiler: true
+    # 任务列表复选框。
     tasklist:
       enable: true
+      # true 时复选框为只读不可勾选。
       disabled: true
+      # 是否用 label 标签包裹任务项文本。
       label: true
 
 # 代码块外观、工具栏与高亮引擎配色。
@@ -490,11 +554,15 @@ code_blocks:
   mac_style: true
   # 超出指定像素高度自动折叠，false 关闭。
   height_limit: 200
+  # 长行代码自动折行，false 时横向滚动。
   word_wrap: false
+  # 显示复制代码按钮。
   copy: true
+  # 显示代码语言名称。
   language: true
   # 默认折叠状态：true 折叠，false 展开，none 隐藏折叠按钮。
   shrink: false
+  # 显示全屏展开代码块按钮。
   fullpage: true
   # Highlight.js 专用设置，需在站点 _config.yml 设置 syntax_highlighter: highlight.js。
   highlight:
@@ -509,11 +577,13 @@ code_blocks:
     background:
       light: "#f6f8fa"
       dark: "#171717"
+    # 是否输出行号。
     line_number: true
     # 超过此行数才显示行号，0 表示始终显示。
     line_threshold: 0
     # 将制表符替换为指定字符串，留空不替换。
     tab_replace: ""
+    # 跳过 Shiki 高亮的语言名称列表。
     exclude_languages: []
 
 # 数学公式引擎。
@@ -681,35 +751,54 @@ search:
 comments:
   use:
     # - Waline
+  # 在双评论切换按钮旁显示名称。
   text: true
   # 视口懒加载，滚动接近评论区前 300px 再拉取评论脚本与样式。
   lazyload: true
+  # 在文章头图元信息区显示评论数。
   count: false
+  # 在首页文章卡片显示评论数。
   card_post_count: false
   artalk:
+    # Artalk 后端服务地址与站点名。
     server: null
     site: null
+    # 启用 Artalk 自带阅读量统计。
     visitor: false
+    # 启用 Artalk 评论投票按钮。
     vote: false
+    # 透传给 Artalk.init 的原始参数。
     option: null
   twikoo:
+    # Twikoo 云函数或自托管环境地址，region 仅腾讯云非默认地域需要填写。
     env_id: null
     region: null
+    # 启用 Twikoo 自带阅读量统计。
     visitor: false
+    # 透传给 twikoo.init 的原始参数。
     option: null
   waline:
+    # Waline 服务端地址。
     server_url: null
+    # 评论输入框背景图地址。
     bg: null
+    # 启用 Waline 自带阅读量统计。
     pageview: false
+    # 透传给 Waline.init 的原始参数。
     option: null
 
-# 访问统计。
+# 访问统计，默认对接 Vercount 接口。
 visitor_counter:
+  # 全站独立访客数。
   site_uv: false
+  # 全站总访问量。
   site_pv: false
+  # 单页阅读量。
   page_pv: false
+  # 统计接口地址与请求超时毫秒数。
   api_url: https://events.vercount.one/api/v2/log
   timeout: 5000
+  # 自定义统计数字挂载节点的 ID 与类名，留空使用主题默认节点。
   element_id:
     site_uv: null
     site_pv: null
@@ -726,11 +815,13 @@ visitor_counter:
 seo:
   # 站长验证 meta 标签列表。
   site_verification:
+  # 生成 Open Graph 与 Twitter Card 社交分享元标签。
   open_graph:
     enable: true
     option:
       twitter_card: summary_large_image
       twitter_id: "@LynxCatTheThird"
+  # 生成 JSON-LD 结构化数据，alternate_name 用于填写站点别名。
   structured_data:
     enable: true
     alternate_name:
@@ -739,14 +830,19 @@ seo:
     enable: true
     # 作用范围：site / post。
     field: site
+    # 跳过添加 nofollow 的域名白名单列表。
     exclude:
 
 # Swup 无刷新导航。
 navigation:
   enable: true
+  # 缓存已访问页面以加速二次切换。
   cache: true
+  # 悬停站内链接时预拉取目标页面。
   preload: true
+  # 页面拉取超时毫秒数。
   timeout: 10000
+  # 跳过无刷新切页、强制走整页跳转的路径列表。
   exclude:
 
 # 构建期输出压缩，复用内置 esbuild 与原生 JSON 序列化。
@@ -754,6 +850,7 @@ minify:
   enable: true
   # 在 hexo server 本地预览模式下跳过压缩。
   skip_server: true
+  # 分别控制四类静态产物的压缩开关。
   html: true
   css: true
   js: true
@@ -775,14 +872,16 @@ cdn:
   version: false
   # true 时使用未压缩源码并固定走本地内部产物。
   development: false
+  # 自定义第三方库 URL 模板，third_party_provider 为 custom 时生效。
   # 示例：https://registry.npmmirror.com/${name}/${version}/files/${file}
   custom_format: null
+  # 自定义主题内部脚本 URL 模板，internal_provider 为 custom 时生效。
   internal_custom_format: null
   # 单项 URL 覆盖，取消注释并在冒号后填写地址。
   option:
     # 单项 URL 覆盖，完整键名列表见 themes/dragonfly/_config.yml。
 
-# 自定义 HTML 片段注入。
+# 自定义 HTML 片段注入，head 插入 head 结束标签前，bottom 插入 body 结束标签前。
 inject:
   head:
     - <link data-swup-theme rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css" media="print" onload="this.media='all'"><noscript data-swup-theme><link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css"></noscript>
