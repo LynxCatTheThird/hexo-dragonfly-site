@@ -215,15 +215,26 @@ home:
   # 分类总览页外观，单页 Front matter 可覆盖同名字段。
   categories_page:
     # 外观样式：card 卡片网格 / tree 折叠目录树 / classic 经典列表。
-    style: card
+    style: tree
+    # 通用设置。
     # 排序字段：name 按名称 / length 按文章数。
     order_by: name
     # 排序方向：1 升序 / -1 降序。
     order: 1
     # 是否显示各分类文章数量。
     show_count: true
-    # card 模式下每张卡片预览最新文章条数，0 不显示文章预览。
-    show_posts: 3
+    # 展示分类层级上限，0 表示不限制。
+    depth: 0
+    # card 样式专用设置。
+    card:
+      # 每张卡片预览最新文章条数，0 不显示。
+      show_posts: 3
+    # tree 样式专用设置。
+    tree:
+      # 是否在折叠树中展示文章节点（文章仅归属到当前最深分类）。
+      show_posts: true
+      # 默认展开层级：all 全部展开 / 0 全部折叠 / 正整数展开前 N 级 / 负整数折叠最末 N 级。
+      expand_depth: all
 
 # 侧边栏与卡片。
 aside:
