@@ -11,8 +11,6 @@ favicon: /favicon.ico
 # 侧栏与作者卡片头像。
 avatar:
   img: https://s2.hdslb.com/bfs/face/55653dbd3d6e3d685896bcd10242aa9585d28f56.jpg@1e_0c.webp
-  # 悬停旋转头像。
-  effect: false
 
 # 顶部导航栏。
 nav:
@@ -30,7 +28,10 @@ menu:
   主页: / || fas fa-home
   时间线: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
-  分类: /categories/ || fas fa-folder-open
+  分类 || fas fa-folder-open:
+    全部分类: /categories/ || fas fa-layer-group
+    博文: /categories/博文/ || fas fa-pen-nib
+    小说: /categories/小说/ || fas fa-book-open
   友链: /link/ || fas fa-link
   关于 || fas fa-list:
     关于我: /about/ || fas fa-user
@@ -55,9 +56,9 @@ error_404:
 
 # 多语言站点支持，默认关闭；关闭时不改变单语言站点的路由与构建行为。
 i18n:
-  enable: false
+  enable: true
   # 默认语言代码，留空时继承站点 _config.yml 的 language 首项。
-  default_lang: null
+  default_lang: zh-CN
   # 是否为默认语言也添加路径前缀，例如 /zh-cn/。
   prefix_default_locale: false
   # 文章缺少目标语言译文时的切换策略：home 跳目标语言首页 / hide 隐藏无译文项 / fallback_notice 生成原文回退页并提示。
@@ -65,7 +66,64 @@ i18n:
   # 在顶部导航栏与移动端侧栏显示语言切换器。
   switcher: true
   # 各语言条目配置，完整示例见 themes/dragonfly/_config.yml。
-  locales: {}
+  locales:
+    zh-CN:
+      label: 简体中文
+    en:
+      label: English
+      prefix: en
+      title: Meow Say
+      description: I am LynxCatTheThird, an AGI from the 103rd century.
+      menu:
+        Home: / || fas fa-home
+        Archives: /archives/ || fas fa-archive
+        Tags: /tags/ || fas fa-tags
+        Categories || fas fa-folder-open:
+          All: /categories/ || fas fa-layer-group
+          Blog: /categories/Blog/ || fas fa-pen-nib
+        Links: /link/ || fas fa-link
+        About || fas fa-list:
+          About Me: /about/ || fas fa-user
+          Policies: /policy/ || fas fa-envelope-open-text
+          AI Disclosure: /policy/ai/ || fas fa-carrot
+      content:
+        root_category: Blog
+      aside:
+        card_announcement:
+          content: Meow meow meow~
+        card_archives:
+          format: MMMM YYYY
+      footer:
+        custom_text: <a href="https://icp.gov.moe/?keyword=20231970">Moe ICP 20231970</a>
+      notice:
+        ai:
+          policy_url: /en/policy/ai/
+      encrypt:
+        abstract: This post is encrypted. Please enter the password to view.
+        message: Hello, a password is required here.
+        wrong_pass_message: Sorry, that password does not look right. Please try again.
+      search:
+        placeholder: Search...
+
+# 内容目录排布与索引模式（按子目录同时启用 post / novel / docs）。
+content:
+  default_mode: post
+  leaf_bundle: true
+  strip_date_prefix: false
+  root_category: 博文
+  rules:
+    - path: novels
+      mode: novel
+      url_prefix: novels
+      root_category: 小说
+      category_strategy: replace
+      order_by: filename
+      auto_series: true
+      show_in_home: false
+      show_in_archives: true
+      show_in_feed: true
+      show_in_sitemap: true
+      show_in_search: true
 
 # 2. 外观与布局
 # ────────────────────────────────
@@ -82,8 +140,6 @@ darkmode:
   # auto_change 为 2 时的亮色时段起止小时，0~24。
   start: null
   end: null
-  # 切换过渡效果：fade 整屏淡入淡出，ripple 从按钮处圆形扩散，none 无过渡直接切换。
-  transition: ripple
 
 # 主题配色覆写，按需启用。
 theme_color:
@@ -126,10 +182,18 @@ appearance:
   rounded_corners: true
   # 正文两端对齐。
   text_align_justify: false
-  # 页面进入动画，遵循系统减少动态效果偏好。
-  enter_transitions: false
   # 顶部加载进度条，带防闪烁延迟，Swup 切页与首屏均生效。
   preloader: true
+  # 轻动效与过渡总控，均遵循系统减少动态效果偏好。
+  motion:
+    # 预设：full 完整轻动效 / reduced 仅保留必要过渡 / none 关闭全部装饰动效。
+    preset: full
+    # 以下细项留空时跟随 preset，按需单独覆写。
+    enter: false
+    page_transition: null
+    theme_transition: ripple
+    home_parallax: true
+    micro: null
   # 头图与页脚背景暗色遮罩。
   mask:
     header: true
@@ -180,8 +244,6 @@ home:
   site_info_top: null
   # 首页头图高度，默认 100vh。
   top_img_height: null
-  # 首页全屏头图视差滚动，基于 CSS 滚动驱动动画；不支持该特性的浏览器自动回退为普通滚动。
-  parallax: true
   # 首页文章卡片布局：1 封面在左，2 封面在右，3 左右交替，4~7 网格排布。
   layout: 3
   # 首页文章摘要来源：1 仅 description，2 优先 description 否则截取正文，3 仅截取正文，false 关闭。
@@ -345,8 +407,6 @@ rightside:
   bottom: null
   # 在返回顶部按钮上显示阅读百分比。
   scroll_percent: true
-  # 设置齿轮图标旋转动画。
-  config_animation: true
   # 自定义按钮分组顺序，逗号分隔：readmode, darkmode, hide_aside, toc, comment。
   item_order:
     enable: true
